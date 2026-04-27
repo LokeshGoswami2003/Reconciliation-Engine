@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light;
+  --bg: #f4efe7;
+  --panel: #fffdf9;
+  --ink: #1f2d3d;
+  --muted: #5f6c7b;
+  --line: #ddd5ca;
+  --accent: #af5f22;
+  --accent-strong: #954c15;
+  --button-ink: #fffaf4;
+  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background:
+    linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(244, 239, 231, 1)),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.2), transparent 22%, rgba(255, 255, 255, 0.18) 78%, transparent);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--ink);
+  background: transparent;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 209, 143, 0.28), transparent 24%),
+    radial-gradient(circle at 85% 8%, rgba(164, 207, 214, 0.22), transparent 18%);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+.download-link {
+  height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--button-ink);
+  padding: 0 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+button:hover,
+.download-link:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+button:disabled,
+.download-link[aria-disabled='true'] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+input,
+select {
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  padding: 0 10px;
+}
+
+input {
+  width: 116px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+#root {
+  min-height: 100vh;
+}
