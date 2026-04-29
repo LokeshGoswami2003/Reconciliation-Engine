@@ -1,14 +1,15 @@
 :root {
   color-scheme: light;
-  --bg: #f4efe7;
-  --panel: #fffdf9;
-  --ink: #1f2d3d;
-  --muted: #5f6c7b;
-  --line: #ddd5ca;
-  --accent: #af5f22;
-  --accent-strong: #954c15;
-  --button-ink: #fffaf4;
-  font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+  --bg: #f5f7fa;
+  --panel: #fdfefe;
+  --ink: #18212b;
+  --muted: #5e6977;
+  --line: #d7dee6;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-soft: #e8f0ff;
+  --button-ink: #ffffff;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   text-rendering: optimizeLegibility;
@@ -20,27 +21,17 @@
   box-sizing: border-box;
 }
 
-html {
-  background:
-    linear-gradient(180deg, rgba(255, 250, 240, 0.94), rgba(244, 239, 231, 1)),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.2), transparent 22%, rgba(255, 255, 255, 0.18) 78%, transparent);
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  background: var(--bg);
   color: var(--ink);
-  background: transparent;
-}
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 15% 15%, rgba(255, 209, 143, 0.28), transparent 24%),
-    radial-gradient(circle at 85% 8%, rgba(164, 207, 214, 0.22), transparent 18%);
 }
 
 a {
@@ -55,6 +46,9 @@ select {
 
 button,
 .download-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 40px;
   border: 1px solid var(--accent);
   border-radius: 6px;
@@ -62,6 +56,7 @@ button,
   color: var(--button-ink);
   padding: 0 14px;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
 }
@@ -89,7 +84,7 @@ select {
 }
 
 input {
-  width: 116px;
+  width: 140px;
 }
 
 label {
@@ -99,21 +94,17 @@ label {
 
 h1,
 h2,
+h3,
 p {
   margin: 0;
 }
 
 h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  line-height: 1.02;
+  font-size: 2rem;
+  line-height: 1.1;
   letter-spacing: 0;
 }
 
 h2 {
-  font-size: 1.1rem;
-}
-
-#root {
-  min-height: 100vh;
+  font-size: 1.05rem;
 }

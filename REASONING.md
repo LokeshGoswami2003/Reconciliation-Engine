@@ -20,7 +20,7 @@ Each report row keeps both original source rows where available, row numbers, tr
 
 ## Storage Choice
 
-MongoDB was requested as a preference, not a hard requirement. I chose file-backed persistence for this submission so reviewers can run it immediately without provisioning services. The storage boundary is isolated in `server/src/store.js`, so swapping it for MongoDB would mainly replace that module with run/report collections.
+MongoDB was requested as a preference, not a hard requirement. I chose file-backed persistence for this submission so anyone can run it immediately without setting up the db services. The storage boundary is isolated in `server/src/store.js`, so swapping it for MongoDB would mainly replace that module with run/report collections.
 
 ## Fixture Outcome With Defaults
 

@@ -5,6 +5,20 @@ export interface ReconcilePayload {
   quantityTolerancePct: number;
 }
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
+
+function toUrl(path: string) {
+  if (/^https?:\/\//.test(path)) {
+    return path;
+  }
+
+  if (!path.startsWith('/')) {
+    return `${API_BASE_URL}/${path}`;
+  }
+
+  return `${API_BASE_URL}${path}`;
+}
+
 async function readJson<T>(response: Response): Promise<T> {
   if (!response.ok) {
     throw new Error(`Request failed with HTTP ${response.status}`);
@@ -14,7 +28,7 @@ async function readJson<T>(response: Response): Promise<T> {
 }
 
 export async function createReconciliationRun(payload: ReconcilePayload): Promise<ReconcileResponse> {
-  const response = await fetch('/reconcile', {
+  const response = await fetch(toUrl('/reconcile'), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -26,6 +40,10 @@ export async function createReconciliationRun(payload: ReconcilePayload): Promis
 }
 
 export async function fetchRunReport(reportPath: string): Promise<RunReport> {
-  const response = await fetch(reportPath);
+  const response = await fetch(toUrl(reportPath));
   return readJson<RunReport>(response);
+}
+
+export function getDownloadUrl(reportPath: string) {
+  return toUrl(reportPath);
 }

@@ -5,31 +5,47 @@ interface QualityIssuesPanelProps {
 }
 
 export function QualityIssuesPanel({ ingestion }: QualityIssuesPanelProps) {
-  const issues = ingestion
-    ? [...ingestion.user.qualityIssues, ...ingestion.exchange.qualityIssues]
-    : [];
+  const userIssues = ingestion?.user.qualityIssues ?? [];
+  const exchangeIssues = ingestion?.exchange.qualityIssues ?? [];
+  const issueCount = userIssues.length + exchangeIssues.length;
 
   return (
     <section className="panel panel-compact">
       <div className="panel-header panel-header-simple">
         <div>
           <p className="panel-kicker">Audit trail</p>
-          <h2>Data quality issues</h2>
+          <h2>Ingestion quality issues</h2>
         </div>
       </div>
 
-      {issues.length === 0 ? (
+      {issueCount === 0 ? (
         <p className="panel-empty">
           {ingestion ? 'No data quality issues detected in this run.' : 'Run reconciliation to inspect flagged rows.'}
         </p>
       ) : (
-        <ul className="issue-list">
-          {issues.map((issue) => (
-            <li key={`${issue.source}-${issue.rowNumber}-${issue.transactionId ?? 'missing'}`}>
-              <strong>{issue.source}</strong> row {issue.rowNumber}: {issue.issues.join('; ')}
-            </li>
-          ))}
-        </ul>
+        <div className="quality-grid">
+          <section>
+            <h3>User CSV</h3>
+            <ul className="issue-list">
+              {userIssues.map((issue) => (
+                <li key={`${issue.source}-${issue.rowNumber}-${issue.transactionId ?? 'missing'}`}>
+                  row {issue.rowNumber}: {issue.issues.join('; ')}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
+            <h3>Exchange CSV</h3>
+            <ul className="issue-list">
+              {exchangeIssues.map((issue) => (
+                <li key={`${issue.source}-${issue.rowNumber}-${issue.transactionId ?? 'missing'}`}>
+                  row {issue.rowNumber}: {issue.issues.join('; ')}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       )}
     </section>
   );

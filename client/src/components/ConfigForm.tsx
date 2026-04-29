@@ -18,7 +18,18 @@ export function ConfigForm({
   onSubmit,
 }: ConfigFormProps) {
   return (
-    <form className="controls" onSubmit={onSubmit}>
+    <form className="panel controls" onSubmit={onSubmit}>
+      <div className="panel-header panel-header-simple">
+        <div>
+          <p className="panel-kicker">Run config</p>
+          <h2>Trigger `/reconcile`</h2>
+        </div>
+      </div>
+
+      <p className="panel-copy">
+        These values go straight to the backend and control how strict the matching engine is for this run.
+      </p>
+
       <label>
         <span className="field-label">Timestamp tolerance</span>
         <span className="input-row">
@@ -31,6 +42,7 @@ export function ConfigForm({
           />
           <small>sec</small>
         </span>
+        <span className="field-hint">Default is 300 seconds.</span>
       </label>
 
       <label>
@@ -45,6 +57,7 @@ export function ConfigForm({
           />
           <small>%</small>
         </span>
+        <span className="field-hint">Default is 0.01 percent.</span>
       </label>
 
       <button type="submit" disabled={isSubmitting}>

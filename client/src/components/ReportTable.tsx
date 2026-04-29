@@ -9,6 +9,13 @@ interface ReportTableProps {
   onFilterChange: (value: ReportFilter) => void;
 }
 
+const FILTERS: Array<{ value: ReportFilter; label: string }> = [
+  { value: 'all', label: 'All rows' },
+  { value: 'Matched', label: 'Matched' },
+  { value: 'Conflicting', label: 'Conflicting' },
+  { value: 'Unmatched', label: 'Unmatched' },
+];
+
 function badgeClass(category: ReportCategory) {
   if (category === 'Conflicting') {
     return 'badge badge-conflict';
@@ -21,34 +28,34 @@ function badgeClass(category: ReportCategory) {
   return 'badge badge-matched';
 }
 
-function shortCategory(category: ReportCategory) {
-  return category
-    .replace(' (User only)', '')
-    .replace(' (Exchange only)', '');
+function displayMetric(value?: number, suffix = '') {
+  return Number.isFinite(value) ? `${value?.toFixed(2)}${suffix}` : '-';
 }
 
 export function ReportTable({ filter, rows, csvHref, onFilterChange }: ReportTableProps) {
   return (
     <section className="panel">
-      <div className="panel-header">
+      <div className="panel-header report-header">
         <div>
-          <p className="panel-kicker">Result set</p>
-          <h2>Reconciliation report</h2>
+          <p className="panel-kicker">Report</p>
+          <h2>Row-by-row reconciliation outcome</h2>
         </div>
 
         <div className="actions">
-          <select value={filter} onChange={(event) => onFilterChange(event.target.value as ReportFilter)}>
-            <option value="all">All categories</option>
-            <option value="Matched">Matched</option>
-            <option value="Conflicting">Conflicting</option>
-            <option value="Unmatched">Unmatched</option>
-          </select>
-          <a
-            className="download-link"
-            href={csvHref ?? '#'}
-            aria-disabled={csvHref ? 'false' : 'true'}
-          >
-            CSV report
+          <div className="segmented-control" role="tablist" aria-label="Report filter">
+            {FILTERS.map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                className={filter === option.value ? 'segmented-button is-active' : 'segmented-button'}
+                onClick={() => onFilterChange(option.value)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+          <a className="download-link" href={csvHref ?? '#'} aria-disabled={csvHref ? 'false' : 'true'}>
+            Download CSV
           </a>
         </div>
       </div>
@@ -57,11 +64,11 @@ export function ReportTable({ filter, rows, csvHref, onFilterChange }: ReportTab
         <table>
           <thead>
             <tr>
-              <th>Category</th>
-              <th>User ID</th>
-              <th>Exchange ID</th>
-              <th>Asset</th>
-              <th>Type</th>
+              <th>Status</th>
+              <th>User row</th>
+              <th>Exchange row</th>
+              <th>Asset / type</th>
+              <th>Deltas</th>
               <th>Reason</th>
             </tr>
           </thead>
@@ -73,19 +80,41 @@ export function ReportTable({ filter, rows, csvHref, onFilterChange }: ReportTab
                 </td>
               </tr>
             ) : (
-              rows.map((row) => {
+              rows.map((row, index) => {
                 const asset = row.user?.asset || row.exchange?.asset || '-';
                 const type = row.user?.type || row.exchange?.type || '-';
 
                 return (
-                  <tr key={`${row.userTransactionId ?? 'none'}-${row.exchangeTransactionId ?? 'none'}-${row.reason}`}>
+                  <tr
+                    key={`${row.userTransactionId ?? 'none'}-${row.exchangeTransactionId ?? 'none'}-${index}`}
+                  >
                     <td>
-                      <span className={badgeClass(row.category)}>{shortCategory(row.category)}</span>
+                      <span className={badgeClass(row.category)}>{row.category}</span>
                     </td>
-                    <td>{row.userTransactionId ?? '-'}</td>
-                    <td>{row.exchangeTransactionId ?? '-'}</td>
-                    <td>{asset}</td>
-                    <td>{type}</td>
+                    <td>
+                      <div className="cell-stack">
+                        <strong>{row.userTransactionId ?? '-'}</strong>
+                        <span>line {row.userRowNumber ?? '-'}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="cell-stack">
+                        <strong>{row.exchangeTransactionId ?? '-'}</strong>
+                        <span>line {row.exchangeRowNumber ?? '-'}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="cell-stack">
+                        <strong>{asset}</strong>
+                        <span>{type}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="cell-stack">
+                        <span>{displayMetric(row.metrics.timestampDiffSeconds, 's')} time diff</span>
+                        <span>{displayMetric(row.metrics.quantityDiffPct, '%')} qty diff</span>
+                      </div>
+                    </td>
                     <td>{row.reason}</td>
                   </tr>
                 );

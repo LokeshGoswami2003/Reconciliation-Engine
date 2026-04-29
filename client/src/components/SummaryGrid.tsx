@@ -5,6 +5,7 @@ interface SummaryGridProps {
 }
 
 const cards = [
+  { key: 'total', label: 'Report rows' },
   { key: 'matched', label: 'Matched' },
   { key: 'conflicting', label: 'Conflicting' },
   { key: 'unmatchedUser', label: 'User only' },

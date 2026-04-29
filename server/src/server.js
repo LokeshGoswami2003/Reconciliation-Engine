@@ -9,7 +9,27 @@ const port = Number(process.env.PORT || 3000);
 const clientBuildDir = path.resolve(__dirname, '..', '..', 'client', 'dist');
 const clientIndexPath = path.join(clientBuildDir, 'index.html');
 
-app.use(cors());
+function readAllowedOrigins() {
+  const raw = process.env.ALLOWED_ORIGINS || process.env.CORS_ORIGIN || '';
+  return raw
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean);
+}
+
+const allowedOrigins = readAllowedOrigins();
+const corsOptions = {
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+      callback(null, true);
+      return;
+    }
+
+    callback(new Error(`Origin ${origin} is not allowed by CORS`));
+  },
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.static(clientBuildDir));
 
